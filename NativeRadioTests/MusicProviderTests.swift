@@ -50,10 +50,10 @@ final class FakeAudioPlayback: AudioPlayback {
 final class MusicProviderTests: XCTestCase {
     private var cleanup: [() -> Void] = []
 
-    override func tearDown() {
+    override func tearDown() async throws {
         cleanup.forEach { $0() }
         cleanup = []
-        super.tearDown()
+        try await super.tearDown()
     }
 
     private func isolatedDefaults() -> UserDefaults {
