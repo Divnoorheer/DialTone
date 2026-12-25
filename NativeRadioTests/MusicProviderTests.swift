@@ -53,7 +53,8 @@ final class MusicProviderTests: XCTestCase {
     override func tearDown() async throws {
         cleanup.forEach { $0() }
         cleanup = []
-        try await super.tearDown()
+        // super.tearDown() is a no-op; calling it from this @MainActor context would
+        // "send" the non-Sendable XCTestCase across isolation under Swift 6.
     }
 
     private func isolatedDefaults() -> UserDefaults {
