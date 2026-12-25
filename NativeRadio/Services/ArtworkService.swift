@@ -260,7 +260,9 @@ final class ArtworkStore: ObservableObject {
     private let artistImages: OnlineArtistImageFetching?
     private let diskCache: ArtworkDiskCache
     private let memory = NSCache<NSString, NSImage>()
-    private var inFlight: [String: Task<NSImage?, Never>] = [:]
+    // Background work returns Data? (Sendable); the NSImage is built on the main actor after awaiting,
+    // so NSImage never crosses the task boundary (NSImage is not Sendable under Swift 6).
+    private var inFlight: [String: Task<Data?, Never>] = [:]
     private var misses: Set<String> = []
 
     init(
@@ -343,15 +345,18 @@ final class ArtworkStore: ObservableObject {
     func image(for request: ArtworkRequest) async -> NSImage? {
         if let cached = memory.object(forKey: request.key as NSString) { return cached }
         if misses.contains(request.key) { return nil }
-        if let running = inFlight[request.key] { return await running.value }
+        if let running = inFlight[request.key] {
+            let data = await running.value
+            return data.flatMap { NSImage(data: $0) }
+        }
 
-        let task = Task { [online, artistImages, diskCache, isOnlineEnabled] () -> NSImage? in
+        let task = Task { [online, artistImages, diskCache, isOnlineEnabled] () -> Data? in
             // Local artwork first, but only for covers: an artist portrait never comes from a track's embedded image.
             if !request.isArtistPhoto, let fileURL = request.fileURL,
-               let data = await LocalArtwork.find(for: fileURL), let image = NSImage(data: data) {
-                return image
+               let data = await LocalArtwork.find(for: fileURL), LocalArtwork.isImage(data) {
+                return data
             }
-            if let data = await diskCache.load(key: request.key), let image = NSImage(data: data) { return image }
+            if let data = await diskCache.load(key: request.key), LocalArtwork.isImage(data) { return data }
             guard isOnlineEnabled, request.hasKnownArtist else { return nil }
 
             let data: Data?
@@ -362,20 +367,21 @@ final class ArtworkStore: ObservableObject {
             } else {
                 data = nil
             }
-            guard let data, LocalArtwork.isImage(data), let image = NSImage(data: data) else { return nil }
+            guard let data, LocalArtwork.isImage(data) else { return nil }
             await diskCache.store(data, key: request.key)
-            return image
+            return data
         }
         inFlight[request.key] = task
-        let image = await task.value
+        let data = await task.value
         inFlight[request.key] = nil
 
-        if let image {
+        if let data, let image = NSImage(data: data) {
             memory.setObject(image, forKey: request.key as NSString, cost: Self.memoryCost(of: image))
+            return image
         } else {
             misses.insert(request.key)
+            return nil
         }
-        return image
     }
 
     private static func memoryCost(of image: NSImage) -> Int {
