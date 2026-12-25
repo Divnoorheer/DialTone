@@ -1,0 +1,191 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000001 /* NativeRadioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* NativeRadioApp.swift */; };
+		A10000000000000000000002 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* AppDelegate.swift */; };
+		A10000000000000000000005 /* ShortcutBinding.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* ShortcutBinding.swift */; };
+		A10000000000000000000006 /* GlobalShortcutManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000006 /* GlobalShortcutManager.swift */; };
+		A10000000000000000000017 /* MusicOverlayController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000017 /* MusicOverlayController.swift */; };
+		A10000000000000000000018 /* MusicOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000018 /* MusicOverlayView.swift */; };
+		A10000000000000000000019 /* MusicArtworkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000019 /* MusicArtworkView.swift */; };
+		A1000000000000000000000A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000A /* SettingsView.swift */; };
+		A1000000000000000000000B /* RadioTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000B /* RadioTypography.swift */; };
+		A1000000000000000000000C /* pricedown bl.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000C /* pricedown bl.ttf */; };
+		A100000000000000000000D0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A200000000000000000000D0 /* Assets.xcassets */; };
+		A1000000000000000000000D /* MusicModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000D /* MusicModels.swift */; };
+		A1000000000000000000000E /* MockMusicData.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000E /* MockMusicData.swift */; };
+		A1000000000000000000000F /* MusicPlayerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000F /* MusicPlayerState.swift */; };
+		A10000000000000000000010 /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A20000000000000000000010 /* AppKit.framework */; };
+		A10000000000000000000011 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A20000000000000000000011 /* Carbon.framework */; };
+		A10000000000000000000012 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A20000000000000000000012 /* SwiftUI.framework */; };
+		A10000000000000000000020 /* MusicModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000020 /* MusicModelTests.swift */; };
+		A10000000000000000000021 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A20000000000000000000021 /* XCTest.framework */; };
+		A10000000000000000000101 /* MusicProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000101 /* MusicProvider.swift */; };
+		A10000000000000000000102 /* MusicSourceSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000102 /* MusicSourceSettings.swift */; };
+		A10000000000000000000103 /* AudioPlaybackEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000103 /* AudioPlaybackEngine.swift */; };
+		A10000000000000000000104 /* LocalFolderMusicProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000104 /* LocalFolderMusicProvider.swift */; };
+		A10000000000000000000105 /* MusicProviderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000105 /* MusicProviderTests.swift */; };
+		A10000000000000000000106 /* Equalizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000106 /* Equalizer.swift */; };
+		A10000000000000000000107 /* EqualizerSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000107 /* EqualizerSettings.swift */; };
+		A10000000000000000000108 /* EqualizerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000108 /* EqualizerTests.swift */; };
+		A10000000000000000000109 /* Lyrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000109 /* Lyrics.swift */; };
+		A10000000000000000000110 /* OnlineSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000110 /* OnlineSupport.swift */; };
+		A10000000000000000000111 /* LyricsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000111 /* LyricsService.swift */; };
+		A10000000000000000000112 /* OnlineServicesSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000112 /* OnlineServicesSettings.swift */; };
+		A10000000000000000000113 /* ArtworkService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000113 /* ArtworkService.swift */; };
+		A10000000000000000000114 /* PlaylistStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000114 /* PlaylistStore.swift */; };
+		A10000000000000000000115 /* OnlineServicesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000115 /* OnlineServicesTests.swift */; };
+		A10000000000000000000116 /* PlaylistTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000116 /* PlaylistTests.swift */; };
+		A10000000000000000000117 /* VolumeSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000117 /* VolumeSettings.swift */; };
+		A10000000000000000000118 /* PlaybackReporting.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000118 /* PlaybackReporting.swift */; };
+		A10000000000000000000119 /* SystemMediaControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000119 /* SystemMediaControls.swift */; };
+		A10000000000000000000120 /* DiscordPresence.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000120 /* DiscordPresence.swift */; };
+		A10000000000000000000121 /* DiscordTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000121 /* DiscordTests.swift */; };
+		A10000000000000000000122 /* VolumeAndMediaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000122 /* VolumeAndMediaTests.swift */; };
+		A10000000000000000000123 /* AlbumGrouping.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000123 /* AlbumGrouping.swift */; };
+		A10000000000000000000124 /* AlbumMatching.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000124 /* AlbumMatching.swift */; };
+		A10000000000000000000125 /* AlbumMatchingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000125 /* AlbumMatchingTests.swift */; };
+		A10000000000000000000126 /* ArtistImageProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000126 /* ArtistImageProvider.swift */; };
+		A10000000000000000000127 /* ShuffleRepeatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000127 /* ShuffleRepeatTests.swift */; };
+		A10000000000000000000128 /* ArtistImageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000128 /* ArtistImageTests.swift */; };
+		A10000000000000000000129 /* QueueAndContextTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000129 /* QueueAndContextTests.swift */; };
+		A10000000000000000000130 /* UISoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000130 /* UISoundPlayer.swift */; };
+		A10000000000000000000131 /* UISoundTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000131 /* UISoundTests.swift */; };
+		A10000000000000000000132 /* back ui.wav in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000132 /* back ui.wav */; };
+		A10000000000000000000133 /* scroll.wav in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000133 /* scroll.wav */; };
+		A10000000000000000000134 /* select.wav in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000134 /* select.wav */; };
+		A10000000000000000000135 /* FavoriteTrackStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000135 /* FavoriteTrackStore.swift */; };
+		A10000000000000000000136 /* PlaybackHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000136 /* PlaybackHistoryStore.swift */; };
+		A10000000000000000000137 /* LocalFolderWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000137 /* LocalFolderWatcher.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A30000000000000000000001 /* Proxy */ = {isa = PBXContainerItemProxy; containerPortal = A40000000000000000000001 /* Project object */; proxyType = 1; remoteGlobalIDString = A50000000000000000000001; remoteInfo = NativeRadio; };
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A20000000000000000000001 /* NativeRadioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeRadioApp.swift; sourceTree = "<group>"; };
+		A20000000000000000000002 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		A20000000000000000000005 /* ShortcutBinding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutBinding.swift; sourceTree = "<group>"; };
+		A20000000000000000000006 /* GlobalShortcutManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalShortcutManager.swift; sourceTree = "<group>"; };
+		A20000000000000000000017 /* MusicOverlayController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicOverlayController.swift; sourceTree = "<group>"; };
+		A20000000000000000000018 /* MusicOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicOverlayView.swift; sourceTree = "<group>"; };
+		A20000000000000000000019 /* MusicArtworkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicArtworkView.swift; sourceTree = "<group>"; };
+		A2000000000000000000000A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A2000000000000000000000B /* RadioTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioTypography.swift; sourceTree = "<group>"; };
+		A2000000000000000000000C /* pricedown bl.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "pricedown bl.ttf"; sourceTree = "<group>"; };
+		A200000000000000000000D0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A2000000000000000000000D /* MusicModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicModels.swift; sourceTree = "<group>"; };
+		A2000000000000000000000E /* MockMusicData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockMusicData.swift; sourceTree = "<group>"; };
+		A2000000000000000000000F /* MusicPlayerState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicPlayerState.swift; sourceTree = "<group>"; };
+		A20000000000000000000020 /* MusicModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicModelTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000030 /* NativeRadio.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Dialtone.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000000000000000000031 /* NativeRadioTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NativeRadioTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000000000000000000010 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
+		A20000000000000000000011 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
+		A20000000000000000000012 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		A20000000000000000000021 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = Developer/Library/Frameworks/XCTest.framework; sourceTree = DEVELOPER_DIR; };
+		A20000000000000000000101 /* MusicProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicProvider.swift; sourceTree = "<group>"; };
+		A20000000000000000000102 /* MusicSourceSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicSourceSettings.swift; sourceTree = "<group>"; };
+		A20000000000000000000103 /* AudioPlaybackEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlaybackEngine.swift; sourceTree = "<group>"; };
+		A20000000000000000000104 /* LocalFolderMusicProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalFolderMusicProvider.swift; sourceTree = "<group>"; };
+		A20000000000000000000105 /* MusicProviderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicProviderTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000106 /* Equalizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Equalizer.swift; sourceTree = "<group>"; };
+		A20000000000000000000107 /* EqualizerSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EqualizerSettings.swift; sourceTree = "<group>"; };
+		A20000000000000000000108 /* EqualizerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EqualizerTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000109 /* Lyrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lyrics.swift; sourceTree = "<group>"; };
+		A20000000000000000000110 /* OnlineSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnlineSupport.swift; sourceTree = "<group>"; };
+		A20000000000000000000111 /* LyricsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LyricsService.swift; sourceTree = "<group>"; };
+		A20000000000000000000112 /* OnlineServicesSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnlineServicesSettings.swift; sourceTree = "<group>"; };
+		A20000000000000000000113 /* ArtworkService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkService.swift; sourceTree = "<group>"; };
+		A20000000000000000000114 /* PlaylistStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistStore.swift; sourceTree = "<group>"; };
+		A20000000000000000000115 /* OnlineServicesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnlineServicesTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000116 /* PlaylistTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000117 /* VolumeSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VolumeSettings.swift; sourceTree = "<group>"; };
+		A20000000000000000000118 /* PlaybackReporting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackReporting.swift; sourceTree = "<group>"; };
+		A20000000000000000000119 /* SystemMediaControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemMediaControls.swift; sourceTree = "<group>"; };
+		A20000000000000000000120 /* DiscordPresence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscordPresence.swift; sourceTree = "<group>"; };
+		A20000000000000000000121 /* DiscordTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscordTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000122 /* VolumeAndMediaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VolumeAndMediaTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000123 /* AlbumGrouping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumGrouping.swift; sourceTree = "<group>"; };
+		A20000000000000000000124 /* AlbumMatching.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumMatching.swift; sourceTree = "<group>"; };
+		A20000000000000000000125 /* AlbumMatchingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumMatchingTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000126 /* ArtistImageProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtistImageProvider.swift; sourceTree = "<group>"; };
+		A20000000000000000000127 /* ShuffleRepeatTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShuffleRepeatTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000128 /* ArtistImageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtistImageTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000129 /* QueueAndContextTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueAndContextTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000130 /* UISoundPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UISoundPlayer.swift; sourceTree = "<group>"; };
+		A20000000000000000000131 /* UISoundTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UISoundTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000132 /* back ui.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "back ui.wav"; sourceTree = "<group>"; };
+		A20000000000000000000133 /* scroll.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "scroll.wav"; sourceTree = "<group>"; };
+		A20000000000000000000134 /* select.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "select.wav"; sourceTree = "<group>"; };
+		A20000000000000000000135 /* FavoriteTrackStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteTrackStore.swift; sourceTree = "<group>"; };
+		A20000000000000000000136 /* PlaybackHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackHistoryStore.swift; sourceTree = "<group>"; };
+		A20000000000000000000137 /* LocalFolderWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalFolderWatcher.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A60000000000000000000001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000010, A10000000000000000000011, A10000000000000000000012); runOnlyForDeploymentPostprocessing = 0; };
+		A60000000000000000000002 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000021); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A70000000000000000000001 = {isa = PBXGroup; children = (A70000000000000000000002, A70000000000000000000006, A70000000000000000000007); sourceTree = "<group>"; };
+		A70000000000000000000002 /* NativeRadio */ = {isa = PBXGroup; children = (A20000000000000000000001, A20000000000000000000002, A200000000000000000000D0, A70000000000000000000003, A70000000000000000000004, A70000000000000000000005, A70000000000000000000008); path = NativeRadio; sourceTree = "<group>"; };
+		A70000000000000000000003 /* Models */ = {isa = PBXGroup; children = (A20000000000000000000005, A2000000000000000000000D, A2000000000000000000000E, A2000000000000000000000F, A20000000000000000000101, A20000000000000000000106, A20000000000000000000109); path = Models; sourceTree = "<group>"; };
+		A70000000000000000000004 /* Services */ = {isa = PBXGroup; children = (A20000000000000000000006, A20000000000000000000017, A2000000000000000000000B, A20000000000000000000102, A20000000000000000000103, A20000000000000000000104, A20000000000000000000107, A20000000000000000000110, A20000000000000000000111, A20000000000000000000112, A20000000000000000000113, A20000000000000000000114, A20000000000000000000117, A20000000000000000000118, A20000000000000000000119, A20000000000000000000120, A20000000000000000000123, A20000000000000000000124, A20000000000000000000126, A20000000000000000000130, A20000000000000000000135, A20000000000000000000136, A20000000000000000000137); path = Services; sourceTree = "<group>"; };
+		A70000000000000000000005 /* Views */ = {isa = PBXGroup; children = (A20000000000000000000018, A20000000000000000000019, A2000000000000000000000A); path = Views; sourceTree = "<group>"; };
+		A70000000000000000000006 /* NativeRadioTests */ = {isa = PBXGroup; children = (A20000000000000000000020, A20000000000000000000105, A20000000000000000000108, A20000000000000000000115, A20000000000000000000116, A20000000000000000000121, A20000000000000000000122, A20000000000000000000125, A20000000000000000000127, A20000000000000000000128, A20000000000000000000129, A20000000000000000000131); path = NativeRadioTests; sourceTree = "<group>"; };
+		A70000000000000000000007 /* Products */ = {isa = PBXGroup; children = (A20000000000000000000030, A20000000000000000000031); name = Products; sourceTree = "<group>"; };
+		A70000000000000000000008 /* Resources */ = {isa = PBXGroup; children = (A2000000000000000000000C, A20000000000000000000132, A20000000000000000000133, A20000000000000000000134); path = Resources; sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A50000000000000000000001 /* NativeRadio */ = {isa = PBXNativeTarget; buildConfigurationList = A90000000000000000000001; buildPhases = (A60000000000000000000003, A60000000000000000000001, A60000000000000000000005); buildRules = (); dependencies = (); name = NativeRadio; productName = NativeRadio; productReference = A20000000000000000000030; productType = "com.apple.product-type.application"; };
+		A50000000000000000000002 /* NativeRadioTests */ = {isa = PBXNativeTarget; buildConfigurationList = A90000000000000000000002; buildPhases = (A60000000000000000000004, A60000000000000000000002, A60000000000000000000006); buildRules = (); dependencies = (A30000000000000000000002); name = NativeRadioTests; productName = NativeRadioTests; productReference = A20000000000000000000031; productType = "com.apple.product-type.bundle.unit-test"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A40000000000000000000001 /* Project object */ = {isa = PBXProject; attributes = {LastSwiftUpdateCheck = 2720; LastUpgradeCheck = 2720; TargetAttributes = {A50000000000000000000001 = {CreatedOnToolsVersion = 27.2;}; A50000000000000000000002 = {CreatedOnToolsVersion = 27.2; TestTargetID = A50000000000000000000001;};};}; buildConfigurationList = A90000000000000000000000; compatibilityVersion = "Xcode 16.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = A70000000000000000000001; productRefGroup = A70000000000000000000007; projectDirPath = ""; projectRoot = ""; targets = (A50000000000000000000001, A50000000000000000000002); };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A60000000000000000000005 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A1000000000000000000000C, A100000000000000000000D0, A10000000000000000000132, A10000000000000000000133, A10000000000000000000134); runOnlyForDeploymentPostprocessing = 0; };
+		A60000000000000000000006 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A60000000000000000000003 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000001, A10000000000000000000002, A10000000000000000000005, A10000000000000000000006, A10000000000000000000017, A10000000000000000000018, A10000000000000000000019, A1000000000000000000000A, A1000000000000000000000B, A1000000000000000000000D, A1000000000000000000000E, A1000000000000000000000F, A10000000000000000000101, A10000000000000000000102, A10000000000000000000103, A10000000000000000000104, A10000000000000000000106, A10000000000000000000107, A10000000000000000000109, A10000000000000000000110, A10000000000000000000111, A10000000000000000000112, A10000000000000000000113, A10000000000000000000114, A10000000000000000000117, A10000000000000000000118, A10000000000000000000119, A10000000000000000000120, A10000000000000000000123, A10000000000000000000124, A10000000000000000000126, A10000000000000000000130, A10000000000000000000135, A10000000000000000000136, A10000000000000000000137); runOnlyForDeploymentPostprocessing = 0; };
+		A60000000000000000000004 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000020, A10000000000000000000105, A10000000000000000000108, A10000000000000000000115, A10000000000000000000116, A10000000000000000000121, A10000000000000000000122, A10000000000000000000125, A10000000000000000000127, A10000000000000000000128, A10000000000000000000129, A10000000000000000000131); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A30000000000000000000002 /* TargetDependency */ = {isa = PBXTargetDependency; target = A50000000000000000000001; targetProxy = A30000000000000000000001; };
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A80000000000000000000000 /* Project Debug */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 6.0; }; name = Debug; };
+		A80000000000000000000001 /* Project Release */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 6.0; }; name = Release; };
+		A80000000000000000000002 /* App Debug */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGNING_ALLOWED = NO; CURRENT_PROJECT_VERSION = 1; DEFINES_MODULE = YES; ENABLE_TESTABILITY = YES; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_ATSApplicationFontsPath = Resources; INFOPLIST_KEY_CFBundleDisplayName = Dialtone; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music"; INFOPLIST_KEY_NSHumanReadableCopyright = ""; MACOSX_DEPLOYMENT_TARGET = 14.0; PRODUCT_BUNDLE_IDENTIFIER = com.dialtone.app; PRODUCT_NAME = Dialtone; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_MODULE_NAME = NativeRadio; SWIFT_VERSION = 6.0; }; name = Debug; };
+		A80000000000000000000003 /* App Release */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGNING_ALLOWED = NO; CURRENT_PROJECT_VERSION = 1; DEFINES_MODULE = YES; ENABLE_TESTABILITY = YES; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_ATSApplicationFontsPath = Resources; INFOPLIST_KEY_CFBundleDisplayName = Dialtone; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music"; MACOSX_DEPLOYMENT_TARGET = 14.0; PRODUCT_BUNDLE_IDENTIFIER = com.dialtone.app; PRODUCT_NAME = Dialtone; SWIFT_MODULE_NAME = NativeRadio; SWIFT_VERSION = 6.0; }; name = Release; };
+		A80000000000000000000004 /* Tests Debug */ = {isa = XCBuildConfiguration; buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGNING_ALLOWED = NO; GENERATE_INFOPLIST_FILE = YES; MACOSX_DEPLOYMENT_TARGET = 14.0; PRODUCT_BUNDLE_IDENTIFIER = com.dialtone.tests; PRODUCT_NAME = NativeRadioTests; SWIFT_MODULE_NAME = NativeRadioTests; SWIFT_VERSION = 6.0; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Dialtone.app/Contents/MacOS/Dialtone"; }; name = Debug; };
+		A80000000000000000000005 /* Tests Release */ = {isa = XCBuildConfiguration; buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGNING_ALLOWED = NO; GENERATE_INFOPLIST_FILE = YES; MACOSX_DEPLOYMENT_TARGET = 14.0; PRODUCT_BUNDLE_IDENTIFIER = com.dialtone.tests; PRODUCT_NAME = NativeRadioTests; SWIFT_MODULE_NAME = NativeRadioTests; SWIFT_VERSION = 6.0; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Dialtone.app/Contents/MacOS/Dialtone"; }; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A90000000000000000000000 /* Project configuration list */ = {isa = XCConfigurationList; buildConfigurations = (A80000000000000000000000, A80000000000000000000001); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A90000000000000000000001 /* App configuration list */ = {isa = XCConfigurationList; buildConfigurations = (A80000000000000000000002, A80000000000000000000003); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A90000000000000000000002 /* Tests configuration list */ = {isa = XCConfigurationList; buildConfigurations = (A80000000000000000000004, A80000000000000000000005); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = A40000000000000000000001 /* Project object */;
+}

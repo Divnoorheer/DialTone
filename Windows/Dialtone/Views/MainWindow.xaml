@@ -1,0 +1,718 @@
+<Window x:Class="Dialtone.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="clr-namespace:Dialtone.Core.Models;assembly=Dialtone.Core"
+        xmlns:ui="clr-namespace:Dialtone.Views"
+        xmlns:vm="clr-namespace:Dialtone.ViewModels"
+        xmlns:primitives="clr-namespace:System.Windows.Controls.Primitives;assembly=PresentationFramework"
+        Title="Dialtone"
+        Width="1440"
+        Height="900"
+        WindowStartupLocation="Manual"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Foreground="White"
+        PreviewKeyDown="Window_PreviewKeyDown" SizeChanged="Window_SizeChanged">
+  <Window.Resources>
+    <ui:AccentBrushConverter x:Key="AccentBrushConverter" />
+    <ui:FavoriteBrushConverter x:Key="FavoriteBrushConverter" />
+    <ui:RepeatBrushConverter x:Key="RepeatBrushConverter" />
+    <ui:PlayPauseTextConverter x:Key="PlayPauseTextConverter" />
+    <ui:FavoriteIconConverter x:Key="FavoriteIconConverter" />
+    <ui:QueueActionIconConverter x:Key="QueueActionIconConverter" />
+    <ui:RepeatIconConverter x:Key="RepeatIconConverter" />
+    <ui:BrowseCategoryLabelConverter x:Key="BrowseCategoryLabelConverter" />
+    <ui:DurationToStringConverter x:Key="DurationToStringConverter" />
+    <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    <DataTemplate DataType="{x:Type vm:BrowseTile}">
+      <Grid Width="94" Height="94" ClipToBounds="True">
+        <Border Background="{Binding AccentHex, Converter={StaticResource AccentBrushConverter}}" />
+        <Image Source="{Binding ArtworkImage}" Stretch="UniformToFill"/>
+        <Border>
+          <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+              <GradientStop Color="#1CFFFFFF" Offset="0"/>
+              <GradientStop Color="#00FFFFFF" Offset=".45"/>
+              <GradientStop Color="#99000000" Offset="1"/>
+            </LinearGradientBrush>
+          </Border.Background>
+        </Border>
+        <Ellipse Width="142" Height="142" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-30,-24,0"
+                 Stroke="#6BFFFFFF" StrokeThickness="1"/>
+        <Ellipse Width="98" Height="98" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-7,-2,0"
+                 Stroke="#6BFFFFFF" StrokeThickness="1"/>
+        <Ellipse Width="48" Height="48" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,18,23,0"
+                 Stroke="#80FFFFFF" StrokeThickness="1"/>
+        <TextBlock Text="{Binding KindLabel}" Margin="9,9,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"
+                   FontFamily="Consolas" FontSize="8" Foreground="#D9FFFFFF"/>
+        <TextBlock Text="{Binding Title}" Margin="8" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                   FontFamily="pack://application:,,,/Dialtone;component/Assets/#Pricedown Bl" FontSize="12"
+                   Foreground="White" TextAlignment="Center" TextWrapping="Wrap" MaxHeight="42"
+                   TextTrimming="CharacterEllipsis" />
+      </Grid>
+    </DataTemplate>
+    <Style x:Key="OverlayButtonStyle" TargetType="Button">
+      <Setter Property="Background" Value="#202029"/>
+      <Setter Property="Foreground" Value="#F6F3F4"/>
+      <Setter Property="BorderBrush" Value="#64FFFFFF"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="14,9"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Frame" Property="Background" Value="#3AFFFFFF"/>
+                <Setter TargetName="Frame" Property="BorderBrush" Value="White"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Frame" Property="Opacity" Value=".72"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="White"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Frame" Property="Opacity" Value=".35"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="CarouselActionButtonStyle" TargetType="Button">
+      <Setter Property="Width" Value="40"/>
+      <Setter Property="Height" Value="40"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="FontSize" Value="16"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Background" Value="#22FFFFFF"/>
+      <Setter Property="BorderBrush" Value="#55FFFFFF"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Frame" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="20">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Frame" Property="Background" Value="#55FFFFFF"/>
+                <Setter TargetName="Frame" Property="BorderBrush" Value="White"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Frame" Property="Opacity" Value=".72"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="PlayerIconButtonStyle" TargetType="Button">
+      <Setter Property="Width" Value="36"/>
+      <Setter Property="Height" Value="36"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+      <Setter Property="FontSize" Value="17"/>
+      <Setter Property="Foreground" Value="#F0FFFFFF"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Frame" Background="{TemplateBinding Background}" CornerRadius="4">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Frame" Property="Background" Value="#55FFFFFF"/>
+                <Setter Property="Foreground" Value="White"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Frame" Property="Opacity" Value=".72"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="Frame" Property="Opacity" Value=".35"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="PlayerPlayButtonStyle" TargetType="Button" BasedOn="{StaticResource PlayerIconButtonStyle}">
+      <Setter Property="Width" Value="40"/>
+      <Setter Property="Height" Value="40"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Background" Value="#35FFFFFF"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Frame" Background="{TemplateBinding Background}" CornerRadius="20">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Frame" Property="Background" Value="#60FFFFFF"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Frame" Property="Opacity" Value=".72"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="CarouselItemStyle" TargetType="ListBoxItem">
+      <Setter Property="Width" Value="104"/>
+      <Setter Property="Height" Value="104"/>
+      <Setter Property="Margin" Value="5,0"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="RenderTransformOrigin" Value=".5,.5"/>
+      <Setter Property="RenderTransform"><Setter.Value><ScaleTransform/></Setter.Value></Setter>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="Card" Background="#201D29" BorderBrush="Transparent" BorderThickness="1"
+                    Padding="4">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                <Setter TargetName="Card" Property="BorderBrush" Value="White"/>
+                <Setter TargetName="Card" Property="Effect">
+                  <Setter.Value><DropShadowEffect Color="#BFC2FF" BlurRadius="20" ShadowDepth="0" Opacity=".45"/></Setter.Value>
+                </Setter>
+                <Setter Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="1.08" ScaleY="1.08"/></Setter.Value></Setter>
+              </DataTrigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Card" Property="BorderBrush" Value="#BFFFFFFF"/>
+                <Trigger.EnterActions><BeginStoryboard><Storyboard>
+                  <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.045" Duration="0:0:0.16"/>
+                  <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.045" Duration="0:0:0.16"/>
+                </Storyboard></BeginStoryboard></Trigger.EnterActions>
+                <Trigger.ExitActions><BeginStoryboard><Storyboard>
+                  <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.16"/>
+                  <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.16"/>
+                </Storyboard></BeginStoryboard></Trigger.ExitActions>
+              </Trigger>
+              <EventTrigger RoutedEvent="FrameworkElement.Loaded"><BeginStoryboard><Storyboard>
+                <DoubleAnimation Storyboard.TargetName="Card" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.24"/>
+                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" From=".94" To="1" Duration="0:0:0.24"/>
+                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From=".94" To="1" Duration="0:0:0.24"/>
+              </Storyboard></BeginStoryboard></EventTrigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Grid MouseDown="Backdrop_MouseDown">
+    <Grid.Background>
+      <RadialGradientBrush Center=".5,.22" RadiusX=".88" RadiusY=".92">
+        <GradientStop Color="#CC473A41" Offset="0"/>
+        <GradientStop Color="#D914131A" Offset="1"/>
+      </RadialGradientBrush>
+    </Grid.Background>
+    <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Grid x:Name="BrowseView" Grid.Row="0" Visibility="{Binding IsBrowseVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+      <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <StackPanel x:Name="BrowseStack" Grid.Row="0" VerticalAlignment="Top" Margin="26,70,26,18">
+        <Grid x:Name="BrowseHeader" Height="260">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="1.15*"/></Grid.ColumnDefinitions>
+          <StackPanel Grid.Column="0" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,23,0">
+            <Grid HorizontalAlignment="Right">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="26"/></Grid.ColumnDefinitions>
+              <ListBox x:Name="CategoriesList" ItemsSource="{Binding Categories}" SelectedItem="{Binding Category}"
+                       Height="228" BorderThickness="0" Background="Transparent" Foreground="White"
+                       HorizontalContentAlignment="Right"
+                       ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                       ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                       ScrollViewer.CanContentScroll="False">
+                <ListBox.ItemContainerStyle>
+                  <Style TargetType="ListBoxItem">
+                    <Setter Property="Height" Value="38"/>
+                    <Setter Property="Padding" Value="4,0"/>
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Foreground" Value="#BAFFFFFF"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Right"/>
+                    <Setter Property="Template">
+                      <Setter.Value>
+                        <ControlTemplate TargetType="ListBoxItem">
+                          <Border x:Name="CategoryFrame" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <TextBlock Text="{Binding Converter={StaticResource BrowseCategoryLabelConverter}}"
+                                       FontFamily="pack://application:,,,/Dialtone;component/Assets/#Pricedown Bl"
+                                       FontSize="17" VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}"/>
+                          </Border>
+                          <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                              <Setter Property="Foreground" Value="White"/>
+                              <Setter TargetName="CategoryFrame" Property="Background" Value="#32FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="White"/></Trigger>
+                          </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                      </Setter.Value>
+                    </Setter>
+                  </Style>
+                </ListBox.ItemContainerStyle>
+              </ListBox>
+              <Grid Grid.Column="1" Height="228" Width="26">
+                <Border Width="1.5" Height="190" Background="#B8FFFFFF" VerticalAlignment="Center"/>
+                <ItemsControl ItemsSource="{Binding Categories}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><StackPanel/></ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <Grid Width="26" Height="38">
+                        <Ellipse Width="9" Height="9" Fill="#B8FFFFFF"/>
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Border x:Name="CategoryIndicator" Width="26" Height="26" Margin="0,6,0,0"
+                        HorizontalAlignment="Center" VerticalAlignment="Top" Background="White" CornerRadius="13">
+                  <Border.RenderTransform><TranslateTransform x:Name="CategoryIndicatorTransform"/></Border.RenderTransform>
+                  <TextBlock Text="›" HorizontalAlignment="Center" VerticalAlignment="Center"
+                             FontFamily="Segoe UI Symbol" FontSize="19" FontWeight="SemiBold" Foreground="#15131A"/>
+                </Border>
+              </Grid>
+            </Grid>
+          </StackPanel>
+
+          <Grid x:Name="CarouselGrid" Grid.Column="1" Width="650" VerticalAlignment="Center">
+            <Grid.LayoutTransform><ScaleTransform x:Name="CarouselScale"/></Grid.LayoutTransform>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="28"/><ColumnDefinition Width="*"/><ColumnDefinition Width="28"/></Grid.ColumnDefinitions>
+            <Button Grid.Column="0" Content="‹" Padding="0" Background="Transparent" BorderThickness="0"
+                    FontSize="24" Foreground="#CCFFFFFF" Click="PreviousItem_Click" ToolTip="Previous selection"/>
+            <ListBox x:Name="ItemsList" Grid.Column="1" ItemsSource="{Binding CarouselTiles}"
+                     SelectedIndex="{Binding CarouselSelectedIndex, Mode=TwoWay}"
+                     SelectionChanged="ItemsList_SelectionChanged" MouseDoubleClick="Items_MouseDoubleClick"
+                     Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     ScrollViewer.VerticalScrollBarVisibility="Disabled" ItemContainerStyle="{StaticResource CarouselItemStyle}"
+                     KeyboardNavigation.DirectionalNavigation="Cycle">
+              <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" HorizontalAlignment="Center"/></ItemsPanelTemplate></ListBox.ItemsPanel>
+            </ListBox>
+            <Button Grid.Column="2" Content="›" Padding="0" Background="Transparent" BorderThickness="0"
+                    FontSize="24" Foreground="#CCFFFFFF" Click="NextItem_Click" ToolTip="Next selection"/>
+          </Grid>
+
+          <StackPanel Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="23,0,0,0">
+            <Button Content="⌕   SEARCH" Style="{StaticResource OverlayButtonStyle}" FontFamily="pack://application:,,,/Dialtone;component/Assets/#Pricedown Bl"
+                    FontSize="18" Click="Search_Click"/>
+          </StackPanel>
+        </Grid>
+
+        <StackPanel HorizontalAlignment="Center" Margin="0,5,0,0">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Content="←" Padding="7,0" Background="Transparent" BorderThickness="0" Foreground="White"
+                    Click="PreviousItem_Click"/>
+            <Grid x:Name="SelectionStrip" Width="185" Height="10" VerticalAlignment="Center">
+              <Rectangle Height="2" Fill="#78FFFFFF" VerticalAlignment="Center"/>
+              <Rectangle x:Name="SelectionIndicator" Width="18" Height="3" Fill="White" HorizontalAlignment="Left"
+                         VerticalAlignment="Center">
+                <Rectangle.RenderTransform><TranslateTransform X="{Binding SelectionIndicatorOffset}"/></Rectangle.RenderTransform>
+              </Rectangle>
+            </Grid>
+            <Button Content="→" Padding="7,0" Background="Transparent" BorderThickness="0" Foreground="White"
+                    Click="NextItem_Click"/>
+          </StackPanel>
+          <TextBlock Text="{Binding PreviewTitle}" Margin="0,13,0,0" HorizontalAlignment="Center"
+                     FontFamily="pack://application:,,,/Dialtone;component/Assets/#Pricedown Bl" FontSize="25"
+                     Foreground="White" TextTrimming="CharacterEllipsis"/>
+          <TextBlock Text="{Binding PreviewSubtitle}" Margin="0,5,0,0" HorizontalAlignment="Center"
+                     FontFamily="Consolas" FontSize="11" Foreground="#E0FFFFFF"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,17,0,0">
+            <Button Content="♫   ADD TO PLAYLIST" Style="{StaticResource OverlayButtonStyle}" Padding="12,7"
+                    Click="AddToPlaylist_Click"
+                    Visibility="{Binding HasSelectedItem, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+            <Button Content="{Binding OptionsActionLabel}" Style="{StaticResource OverlayButtonStyle}" Padding="12,7" Margin="9,0,0,0"
+                    Click="Options_Click"
+                    Visibility="{Binding IsTrackSelected, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+            <Button Content="NEW PLAYLIST" Style="{StaticResource OverlayButtonStyle}" Padding="12,7" Margin="9,0,0,0"
+                    Click="NewPlaylist_Click"
+                    Visibility="{Binding IsPlaylistCategory, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,12,0,0"
+                      Visibility="{Binding AreQuickActionsVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Button Content="&#xE768;" Command="{Binding PlaySelectedCommand}" Style="{StaticResource CarouselActionButtonStyle}"
+                    FontFamily="Segoe MDL2 Assets" Margin="7,0" ToolTip="Play"/>
+            <Button Content="{Binding QueueActionLabel, Converter={StaticResource QueueActionIconConverter}}"
+                    Command="{Binding QueueSelectedCommand}" Style="{StaticResource CarouselActionButtonStyle}"
+                    Margin="7,0" ToolTip="{Binding QueueActionLabel}"/>
+            <Button Content="{Binding IsSelectedFavorite, Converter={StaticResource FavoriteIconConverter}}"
+                    Command="{Binding FavoriteSelectedCommand}" Style="{StaticResource CarouselActionButtonStyle}"
+                    FontFamily="Segoe UI Symbol" Foreground="{Binding IsSelectedFavorite, Converter={StaticResource FavoriteBrushConverter}}"
+                    Margin="7,0" ToolTip="{Binding FavoriteActionLabel}"/>
+          </StackPanel>
+        </StackPanel>
+      </StackPanel>
+      <TextBlock Grid.Row="1" Text="{Binding StatusText}" Margin="22,0,22,12" HorizontalAlignment="Center"
+                 FontFamily="Consolas" FontSize="9" Foreground="#88FFFFFF"/>
+    </Grid>
+
+    <Grid x:Name="SearchView" Grid.Row="0" Margin="48,38"
+          Visibility="{Binding IsSearchOpen, Converter={StaticResource BooleanToVisibilityConverter}}">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <DockPanel>
+        <Button Content="‹  BACK" DockPanel.Dock="Right" Style="{StaticResource OverlayButtonStyle}"
+                Click="Back_Click" FontFamily="pack://application:,,,/Dialtone;component/Assets/#Pricedown Bl"/>
+        <StackPanel>
+          <TextBlock Text="SEARCH" FontFamily="pack://application:,,,/Dialtone;component/Assets/#Pricedown Bl"
+                     FontSize="24"/>
+          <TextBlock Text="LOCAL MUSIC CATALOG" Margin="0,4,0,0" FontFamily="Consolas" FontSize="9"
+                     Foreground="#88FFFFFF"/>
+        </StackPanel>
+      </DockPanel>
+      <TextBox x:Name="SearchBox" Grid.Row="1" Margin="0,24,0,14" Height="48" Padding="14"
+               VerticalContentAlignment="Center" FontSize="16"
+               Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+               ToolTip="Search songs, albums, artists, or playlists"/>
+      <ListBox Grid.Row="2" ItemsSource="{Binding SearchResults}" Background="Transparent" BorderThickness="0"
+               MouseDoubleClick="SearchResults_MouseDoubleClick">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <Grid Margin="6,7">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="52"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <Border Width="46" Height="46" Background="{Binding AccentHex, Converter={StaticResource AccentBrushConverter}}">
+                <TextBlock Text="♫" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="21"/>
+              </Border>
+              <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="12,0">
+                <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
+                <TextBlock Text="{Binding Subtitle}" Margin="0,4,0,0" FontSize="11" Foreground="#99FFFFFF"/>
+              </StackPanel>
+              <TextBlock Grid.Column="2" Text="{Binding ResultType}" VerticalAlignment="Center" Margin="12,0"
+                         FontFamily="Consolas" FontSize="9" Foreground="#88FFFFFF"/>
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Grid>
+
+    <Grid x:Name="DetailView" Grid.Row="0" Margin="48,38"
+          Visibility="{Binding IsDetailOpen, Converter={StaticResource BooleanToVisibilityConverter}}">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <DockPanel>
+        <Button Content="‹  BACK" DockPanel.Dock="Right" Style="{StaticResource OverlayButtonStyle}" Click="Back_Click"
+                FontFamily="pack://application:,,,/Dialtone;component/Assets/#Pricedown Bl"/>
+        <StackPanel>
+          <TextBlock Text="{Binding DetailKind}" FontFamily="Consolas" FontSize="9" Foreground="#99FFFFFF"/>
+          <TextBlock Text="{Binding DetailTitle}" Margin="0,5,0,0"
+                     FontFamily="pack://application:,,,/Dialtone;component/Assets/#Pricedown Bl" FontSize="28"/>
+          <TextBlock Text="{Binding DetailSubtitle}" Margin="0,4,0,0" Foreground="#99FFFFFF"/>
+        </StackPanel>
+      </DockPanel>
+      <Button Grid.Row="1" Content="▶   PLAY ALL" Style="{StaticResource OverlayButtonStyle}" HorizontalAlignment="Left"
+              Margin="0,22,0,14" Click="PlayAll_Click"/>
+      <ListBox Grid.Row="2" ItemsSource="{Binding DetailTracks}" Background="Transparent" BorderThickness="0"
+               MouseDoubleClick="DetailTracks_MouseDoubleClick">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <Grid Margin="7,5">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="50"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <Border Width="42" Height="42" Background="{Binding AccentHex, Converter={StaticResource AccentBrushConverter}}">
+                <TextBlock Text="♫" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20"/>
+              </Border>
+              <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="12,0">
+                <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
+                <TextBlock Text="{Binding ArtistName}" Margin="0,4,0,0" FontSize="11" Foreground="#99FFFFFF"/>
+              </StackPanel>
+              <TextBlock Grid.Column="2" Text="{Binding Duration, Converter={StaticResource DurationToStringConverter}}"
+                         VerticalAlignment="Center" Margin="12,0" FontFamily="Consolas" FontSize="10"
+                         Foreground="#99FFFFFF"/>
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Grid>
+
+    <Border Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,20,20"
+            Width="340" MaxHeight="380" Padding="16" Background="#EE191820" BorderBrush="#80FFFFFF"
+            BorderThickness="1" Visibility="{Binding IsQueueOpen, Converter={StaticResource BooleanToVisibilityConverter}}">
+      <DockPanel>
+        <DockPanel DockPanel.Dock="Top" LastChildFill="True" Margin="0,0,0,8">
+          <Button DockPanel.Dock="Right" Content="CLEAR" Command="{Binding ClearQueueCommand}"
+                  IsEnabled="{Binding CanClearQueue}" Style="{StaticResource OverlayButtonStyle}"
+                  Padding="8,4" FontFamily="Consolas" FontSize="9"/>
+          <TextBlock FontFamily="pack://application:,,,/Dialtone;component/Assets/#Pricedown Bl" FontSize="15">
+            <Run Text="QUEUE  ·  "/><Run Text="{Binding QueueTracks.Count, Mode=OneWay}"/>
+          </TextBlock>
+        </DockPanel>
+        <ListBox ItemsSource="{Binding QueueTracks}" Background="Transparent" BorderThickness="0" MaxHeight="320"
+                 MouseDoubleClick="QueueTracks_MouseDoubleClick">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <StackPanel Margin="4,7">
+                <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
+                <TextBlock Text="{Binding ArtistName}" Margin="0,3,0,0" FontSize="10" Foreground="#99FFFFFF"/>
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+    </Border>
+
+    <Border Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,20,20"
+            Width="340" MaxHeight="380" Padding="16" Background="#EE191820" BorderBrush="#80FFFFFF"
+            BorderThickness="1" Visibility="{Binding IsHistoryOpen, Converter={StaticResource BooleanToVisibilityConverter}}">
+      <DockPanel>
+        <DockPanel DockPanel.Dock="Top" LastChildFill="True" Margin="0,0,0,8">
+          <Button DockPanel.Dock="Right" Content="CLEAR" Command="{Binding ClearHistoryCommand}"
+                  Style="{StaticResource OverlayButtonStyle}" Padding="8,4" FontFamily="Consolas" FontSize="9"/>
+          <TextBlock FontFamily="pack://application:,,,/Dialtone;component/Assets/#Pricedown Bl" FontSize="15">
+            <Run Text="HISTORY  ·  "/><Run Text="{Binding HistoryTracks.Count, Mode=OneWay}"/>
+          </TextBlock>
+        </DockPanel>
+        <ListBox ItemsSource="{Binding HistoryTracks}" Background="Transparent" BorderThickness="0" MaxHeight="320"
+                 MouseDoubleClick="HistoryTracks_MouseDoubleClick">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <StackPanel Margin="4,7">
+                <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
+                <TextBlock Text="{Binding ArtistName}" Margin="0,3,0,0" FontSize="10" Foreground="#99FFFFFF"/>
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+    </Border>
+
+    <Border x:Name="EqualizerPanel" Grid.Row="0" Width="760" MaxHeight="430" Padding="22" HorizontalAlignment="Center" VerticalAlignment="Center"
+            Background="#F0191820" BorderBrush="#80FFFFFF" BorderThickness="1"
+            Visibility="{Binding IsEqualizerOpen, Converter={StaticResource BooleanToVisibilityConverter}}">
+      <StackPanel>
+        <DockPanel LastChildFill="True">
+          <Button DockPanel.Dock="Right" Content="×" Click="EqualizerClose_Click"
+                  Background="Transparent" Foreground="White" BorderThickness="0" FontSize="24" Padding="8,0"/>
+          <StackPanel>
+            <TextBlock Text="EQUALIZER" FontFamily="pack://application:,,,/Dialtone;component/Assets/#Pricedown Bl" FontSize="21"/>
+            <TextBlock Text="TEN-BAND TONE CONTROL" Margin="0,4,0,0" FontFamily="Consolas" FontSize="9" Foreground="#99FFFFFF"/>
+          </StackPanel>
+        </DockPanel>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,18,0,16">
+          <CheckBox Content="ENABLED" IsChecked="{Binding IsEqualizerEnabled}" Foreground="White" VerticalAlignment="Center"
+                    Margin="0,0,20,0"/>
+          <TextBlock Text="PRESET" VerticalAlignment="Center" FontFamily="Consolas" FontSize="9" Foreground="#99FFFFFF" Margin="0,0,8,0"/>
+          <ComboBox ItemsSource="{Binding EqualizerPresets}" SelectedItem="{Binding SelectedEqualizerPreset}"
+                    Width="145" Background="#282630" Foreground="White"/>
+          <TextBlock Text="PREAMP" VerticalAlignment="Center" FontFamily="Consolas" FontSize="9"
+                     Foreground="#99FFFFFF" Margin="20,0,8,0"/>
+          <Slider Minimum="-12" Maximum="12" TickFrequency="0.5" IsSnapToTickEnabled="True"
+                  Value="{Binding EqualizerPreamp, Mode=TwoWay}" Width="150"/>
+          <Button Content="RESET" Click="EqualizerReset_Click" Style="{StaticResource OverlayButtonStyle}"
+                  Padding="10,5" Margin="18,0,0,0"/>
+        </StackPanel>
+        <ItemsControl ItemsSource="{Binding EqualizerBands}">
+          <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate><primitives:UniformGrid Columns="10"/></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <StackPanel HorizontalAlignment="Center">
+                <TextBlock Text="{Binding Value, StringFormat={}{0:0.0}}" HorizontalAlignment="Center"
+                           FontFamily="Consolas" FontSize="9" Foreground="#BFFFFFFF"/>
+                <Slider Orientation="Vertical" Minimum="-12" Maximum="12" TickFrequency="0.5" IsSnapToTickEnabled="True"
+                        Value="{Binding Value, Mode=TwoWay}" Height="150" Width="32" Margin="0,7"/>
+                <TextBlock Text="{Binding FrequencyLabel}" HorizontalAlignment="Center"
+                           FontFamily="Consolas" FontSize="9" Foreground="#BFFFFFFF"/>
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </Border>
+
+    <Border x:Name="LyricsPanel" Grid.Row="0" Width="680" MaxHeight="540" Padding="22" HorizontalAlignment="Center" VerticalAlignment="Center"
+            Background="#F0191820" BorderBrush="#80FFFFFF" BorderThickness="1"
+            Visibility="{Binding IsLyricsOpen, Converter={StaticResource BooleanToVisibilityConverter}}">
+      <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="×" Click="LyricsClose_Click"
+                  Background="Transparent" Foreground="White" BorderThickness="0" FontSize="24" Padding="8,0"/>
+          <StackPanel>
+            <TextBlock Text="LYRICS" FontFamily="pack://application:,,,/Dialtone;component/Assets/#Pricedown Bl" FontSize="21"/>
+            <TextBlock Text="{Binding CurrentTrackTitle}" Margin="0,4,0,0" FontSize="11" Foreground="#BFFFFFFF"/>
+            <TextBlock Text="{Binding LyricsSource}" Margin="0,3,0,0" FontFamily="Consolas" FontSize="8" Foreground="#88FFFFFF"/>
+          </StackPanel>
+        </DockPanel>
+        <TextBlock Grid.Row="1" Text="{Binding LyricsStatus}" Margin="0,14,0,10"
+                   FontFamily="Consolas" FontSize="9" Foreground="#99FFFFFF"/>
+        <ListBox x:Name="LyricsList" Grid.Row="2" ItemsSource="{Binding LyricsLines}"
+                 SelectedIndex="{Binding CurrentLyricIndex, Mode=OneWay}"
+                 SelectionChanged="LyricsLines_SelectionChanged"
+                 Background="Transparent" BorderThickness="0" MaxHeight="420"
+                 ScrollViewer.VerticalScrollBarVisibility="Hidden" HorizontalContentAlignment="Stretch">
+          <ListBox.OpacityMask>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+              <GradientStop Color="#00FFFFFF" Offset="0"/>
+              <GradientStop Color="#FFFFFFFF" Offset=".2"/>
+              <GradientStop Color="#FFFFFFFF" Offset=".8"/>
+              <GradientStop Color="#00FFFFFF" Offset="1"/>
+            </LinearGradientBrush>
+          </ListBox.OpacityMask>
+          <ListBox.ItemContainerStyle>
+            <Style TargetType="ListBoxItem">
+              <Setter Property="Background" Value="Transparent"/>
+              <Setter Property="BorderThickness" Value="0"/>
+              <Setter Property="Padding" Value="0,10"/>
+              <Setter Property="Focusable" Value="False"/>
+              <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+              <Setter Property="Template">
+                <Setter.Value>
+                  <ControlTemplate TargetType="ListBoxItem">
+                    <Border Background="Transparent"><ContentPresenter/></Border>
+                  </ControlTemplate>
+                </Setter.Value>
+              </Setter>
+            </Style>
+          </ListBox.ItemContainerStyle>
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <TextBlock Text="{Binding Text}" MaxWidth="620" HorizontalAlignment="Center"
+                         TextAlignment="Center" TextWrapping="Wrap" RenderTransformOrigin=".5,.5"
+                         MouseLeftButtonUp="LyricsLine_Click">
+                <TextBlock.RenderTransform>
+                  <ScaleTransform ScaleX=".9" ScaleY=".9"/>
+                </TextBlock.RenderTransform>
+                <TextBlock.Style>
+                  <Style TargetType="TextBlock">
+                    <Setter Property="FontFamily" Value="Segoe UI"/>
+                    <Setter Property="FontSize" Value="26"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                    <Setter Property="Foreground" Value="#E8FFFFFF"/>
+                    <Setter Property="Opacity" Value=".92"/>
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding IsSynced}" Value="True">
+                        <Setter Property="FontSize" Value="34"/>
+                        <Setter Property="Foreground" Value="#BFFFFFFF"/>
+                        <Setter Property="Opacity" Value=".4"/>
+                        <Setter Property="Effect">
+                          <Setter.Value><BlurEffect Radius="2.4"/></Setter.Value>
+                        </Setter>
+                      </DataTrigger>
+                      <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                          <Condition Binding="{Binding IsSynced}" Value="True"/>
+                          <Condition Binding="{Binding IsCurrent}" Value="True"/>
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="Opacity" Value="1"/>
+                        <Setter Property="Effect">
+                          <Setter.Value><BlurEffect Radius="0"/></Setter.Value>
+                        </Setter>
+                        <MultiDataTrigger.EnterActions>
+                          <BeginStoryboard>
+                            <Storyboard>
+                              <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.35"/>
+                              <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.35"/>
+                              <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.35"/>
+                            </Storyboard>
+                          </BeginStoryboard>
+                        </MultiDataTrigger.EnterActions>
+                        <MultiDataTrigger.ExitActions>
+                          <BeginStoryboard>
+                            <Storyboard>
+                              <DoubleAnimation Storyboard.TargetProperty="Opacity" To=".4" Duration="0:0:0.35"/>
+                              <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To=".9" Duration="0:0:0.35"/>
+                              <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To=".9" Duration="0:0:0.35"/>
+                            </Storyboard>
+                          </BeginStoryboard>
+                        </MultiDataTrigger.ExitActions>
+                      </MultiDataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </TextBlock.Style>
+              </TextBlock>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </Grid>
+    </Border>
+
+    <Border x:Name="PlayerBar" Grid.Row="1" Background="#B8141419" BorderBrush="#44FFFFFF" BorderThickness="1"
+            Margin="16,0,16,14" Padding="14,10">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Border Width="48" Height="48" Background="{Binding CurrentTrack.AccentHex, Converter={StaticResource AccentBrushConverter}}">
+          <Grid>
+            <TextBlock Text="♫" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="23"/>
+            <Image Source="{Binding CurrentTrackArtworkImage}" Stretch="UniformToFill"/>
+          </Grid>
+        </Border>
+        <StackPanel Grid.Column="1" Margin="11,0,20,0" VerticalAlignment="Center" Width="160">
+          <TextBlock Text="NOW PLAYING" FontFamily="Consolas" FontSize="8" Foreground="#88FFFFFF"/>
+          <TextBlock Text="{Binding CurrentTrackTitle}" Margin="0,4,0,0"
+                     FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+          <TextBlock Text="{Binding CurrentTrack.ArtistName}" Margin="0,3,0,0" FontSize="10"
+                     Foreground="#99FFFFFF" TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0">
+            <Button Content="&#xE8B1;" Command="{Binding ShuffleCommand}" Style="{StaticResource PlayerIconButtonStyle}"
+                    Foreground="{Binding IsShuffled, Converter={StaticResource FavoriteBrushConverter}}" ToolTip="Shuffle"/>
+            <Button Content="&#xE892;" Command="{Binding PreviousCommand}" Style="{StaticResource PlayerIconButtonStyle}"
+                    ToolTip="Previous track"/>
+            <Button Content="{Binding IsPlaying, Converter={StaticResource PlayPauseTextConverter}}"
+                    Command="{Binding TogglePlayCommand}" Style="{StaticResource PlayerPlayButtonStyle}" FontSize="18"/>
+            <Button Content="&#xE893;" Command="{Binding NextCommand}" Style="{StaticResource PlayerIconButtonStyle}"
+                    ToolTip="Next track"/>
+            <Button Content="{Binding RepeatMode, Converter={StaticResource RepeatIconConverter}}"
+                    Command="{Binding RepeatCommand}" Style="{StaticResource PlayerIconButtonStyle}"
+                    Foreground="{Binding RepeatMode, Converter={StaticResource RepeatBrushConverter}}" ToolTip="{Binding RepeatMode}"/>
+        </StackPanel>
+        <Grid Grid.Column="3" VerticalAlignment="Center" Margin="12,0">
+          <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <Slider Minimum="0" Maximum="1" Value="{Binding Progress, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                  VerticalAlignment="Center" Height="16" IsMoveToPointEnabled="True"/>
+          <Grid Grid.Row="1" Margin="2,1,2,0">
+            <TextBlock Text="{Binding ProgressTime}" VerticalAlignment="Center" FontFamily="Consolas"
+                       FontSize="8" Foreground="#99FFFFFF"/>
+            <TextBlock Text="{Binding DurationTime}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                       FontFamily="Consolas" FontSize="8" Foreground="#99FFFFFF"/>
+          </Grid>
+        </Grid>
+        <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center" Margin="5,0">
+          <TextBlock Text="&#xE767;" FontFamily="Segoe MDL2 Assets" FontSize="16"
+                     Foreground="#F0FFFFFF" VerticalAlignment="Center" ToolTip="Volume"/>
+          <Slider Minimum="0" Maximum="1" Value="{Binding Volume, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                  Width="82" Height="18" VerticalAlignment="Center" Margin="5,0,3,0" ToolTip="Volume"/>
+        </StackPanel>
+        <StackPanel Grid.Column="5" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+          <Button Content="{Binding IsFavorite, Converter={StaticResource FavoriteIconConverter}}"
+                  Command="{Binding FavoriteCommand}" Style="{StaticResource PlayerIconButtonStyle}"
+                  FontFamily="Segoe UI Symbol"
+                  Foreground="{Binding IsFavorite, Converter={StaticResource FavoriteBrushConverter}}" ToolTip="Favorite"/>
+          <Button Content="♫+" FontFamily="Segoe UI Symbol" FontSize="12"
+                  Style="{StaticResource PlayerIconButtonStyle}" Click="AddToPlaylist_Click"
+                  ToolTip="Add to playlist"/>
+          <Button Content="EQ" FontFamily="Segoe UI" FontSize="11" FontWeight="Bold"
+                  Style="{StaticResource PlayerIconButtonStyle}"
+                  Click="Equalizer_Click" ToolTip="Equalizer"/>
+          <Button Content="LYR" FontFamily="Segoe UI" FontSize="10" FontWeight="Bold"
+                  Style="{StaticResource PlayerIconButtonStyle}"
+                  Click="Lyrics_Click" ToolTip="Lyrics"/>
+          <Button Content="LIST" FontFamily="Segoe UI" FontSize="9" FontWeight="Bold"
+                  Style="{StaticResource PlayerIconButtonStyle}" Click="Queue_Click"
+                  ToolTip="Queue"/>
+          <Button Content="HIST" FontFamily="Segoe UI" FontSize="9" FontWeight="Bold"
+                  Style="{StaticResource PlayerIconButtonStyle}" Click="History_Click"
+                  ToolTip="Playback history"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

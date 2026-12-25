@@ -1,0 +1,40 @@
+# ---- macOS ----
+.DS_Store
+
+# ---- Xcode ----
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+DerivedData/
+build/
+.build/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# ---- Swift Package Manager ----
+.swiftpm/
+Package.resolved
+
+# ---- .NET / Windows / Linux ports ----
+bin/
+obj/
+artifacts/
+*.user
+.vs/
+.nuget/
+
+# ---- Node (legacy web prototype, if any) ----
+node_modules/
+dist/
+
+# ---- Agent/workflow scratch ----
+.agents/
+semantic-review/
+
+# ---- Misc ----
+Library/
+*.log
