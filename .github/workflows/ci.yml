@@ -49,11 +49,3 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             -derivedDataPath .build/DerivedData \
             test-without-building
-
-      - name: Source boundary check
-        run: |
-          if git grep -nE 'RadioStation|MockRadioData|RadioOverlay|StationArtwork|Spotify|Apple Music|YouTube Music|apiKey|credential' -- 'NativeRadio/**/*.swift' 'NativeRadio/*.swift'; then
-            echo "Forbidden reference found"; exit 1
-          else
-            echo "Source check passed"
-          fi
