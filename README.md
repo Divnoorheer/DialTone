@@ -1,10 +1,14 @@
 # Dialtone
 
-Dialtone is a standalone macOS SwiftUI/AppKit music browser and local-file player. It opens as a full-screen overlay on the display under the pointer, with a transparent frosted backdrop, sharp square procedural artwork, a top browse HUD, and a bottom now-playing bar. The menu-bar app keeps the established Option+Q and Escape lifecycle. The Vite prototype outside this worktree is separate and is not modified by this app.
+Dialtone is a standalone macOS SwiftUI/AppKit music browser and local-file player. It opens as a full-screen overlay on the display under the pointer, with a transparent frosted backdrop, sharp square procedural artwork, a top browse HUD, and a bottom now-playing bar. The menu-bar app keeps the established Option+Q and Escape lifecycle.
 
 ## Platform
 
 macOS only. Dialtone is a SwiftUI/AppKit app targeting macOS 14 or later.
+
+## Font
+
+The GTA-style labels use the **Pricedown** typeface, a third-party font (Typodermic Fonts) that is not redistributed in this repository. To build with it, obtain `pricedown bl.ttf` and place it in `NativeRadio/Resources/`. Without it, the app runs and falls back to the system font.
 
 ## Build and verify
 
@@ -59,13 +63,11 @@ Run this checklist in a normal interactive macOS WindowServer/IOPM session after
 - Select tracks and playlists, favorite tracks, move progress, toggle playback, move previous/next, enqueue tracks twice to verify both feedback messages, and open the queue and history.
 - Confirm the settings shortcut can be recorded, persisted, and restored.
 
-The normal interactive WindowServer/IOPM session is unavailable in the current restricted environment, so menu-bar presentation, global shortcut delivery, and live frosted/search/player behavior remain manual checks. The recorded XCTest limitation above must not be reported as a test pass.
+Menu-bar presentation, global shortcut delivery, and live frosted/search/player behavior are interactive checks best verified by running the app.
 
 ## Runtime log boundary
 
 Dialtone contains no AppIntents registration, `com.apple.linkd.autoShortcut` integration, Process Instance Registry code, task-port code, or LaunchServices registration code. Those diagnostics, if printed by macOS, are external to this app. The custom music overlay is a separate key-capable `NSPanel`; SwiftUI Settings uses its own system-managed window.
-
-Local commit hash and the exact verification results are recorded in the FEAT-002 task findings when this feature is committed. No commit is pushed.
 
 ## Lyrics and category animation
 

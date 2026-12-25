@@ -38,3 +38,6 @@ semantic-review/
 # ---- Misc ----
 Library/
 *.log
+
+# Licensed font (Pricedown) — not redistributed; supply your own copy
+NativeRadio/Resources/pricedown bl.ttf
