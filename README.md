@@ -2,15 +2,13 @@
 
 Dialtone is a standalone macOS SwiftUI/AppKit music browser and local-file player. It opens as a full-screen overlay on the display under the pointer, with a transparent frosted backdrop, sharp square procedural artwork, a top browse HUD, and a bottom now-playing bar. The menu-bar app keeps the established Option+Q and Escape lifecycle. The Vite prototype outside this worktree is separate and is not modified by this app.
 
-## Platform targets
+## Platform
 
-- **macOS:** the original SwiftUI/AppKit app described in this document.
-- **Windows:** a separate WPF app in [`Windows/`](Windows/README.md).
-- **Linux:** an initial Avalonia desktop port in [`Linux/`](Linux/README.md), reusing `Windows/Dialtone.Core`. It currently supports local music scanning, search, and LibVLC playback; MPRIS, global shortcuts, and Discord Rich Presence remain future work.
+macOS only. Dialtone is a SwiftUI/AppKit app targeting macOS 14 or later.
 
 ## Build and verify
 
-Run every native command from `/Users/divnoor2006/Documents/practice/music frontend/.agents/worktrees/native-radio-app/NativeRadio`:
+Run every command from the repository root:
 
 ```sh
 DERIVED_DATA="$(mktemp -d /tmp/DialtoneNativeRadioDerivedData.XXXXXX)" && xcodebuild -project NativeRadio.xcodeproj -scheme NativeRadio -configuration Debug -sdk macosx CODE_SIGNING_ALLOWED=NO -derivedDataPath "$DERIVED_DATA" build-for-testing
@@ -106,7 +104,7 @@ Local files are played through `AVAudioEngine` (player node → 10-band EQ → m
 
 ## UI sounds
 
-The supplied `back ui.mp3`, `scroll ui.mp3` and `select ui.mp3` files remain bundled with their existing back, navigation and selection mapping. `MusicPlayerState.isPlaying` is the authoritative music-playback state: UI sounds play when that value is false and are suppressed whenever it is true. Pausing or stopping music therefore permits UI feedback again; selecting an action that starts playback does not produce a UI sound over the music. The Windows port has no corresponding UI-sound feature, so it is unchanged.
+The supplied `back ui.wav`, `scroll.wav` and `select.wav` files are bundled with their back, navigation and selection mapping. `MusicPlayerState.isPlaying` is the authoritative music-playback state: UI sounds play when that value is false and are suppressed whenever it is true. Pausing or stopping music therefore permits UI feedback again; selecting an action that starts playback does not produce a UI sound over the music.
 
 ## Settings window
 
@@ -267,31 +265,13 @@ The Songs carousel has its own quick actions: with a song selected, the **OPTION
 - Artist photos still load one at a time because MusicBrainz and Wikimedia rate-limit to about one request a second, and each artist needs a few chained requests; the solid tile shows immediately and the found image is cached, so it is instant the next time.
 
 
-## Windows port
+## Release build and test
 
-The repository now includes a separate native Windows product target at `Windows/Dialtone`, built with .NET 8 and WPF. It is not a web wrapper or reverse-engineered binary. `NativeRadio/` and `NativeRadio.xcodeproj` remain the macOS source and are preserved. The Windows target ports the catalog, normalized search, five browse categories, local-folder/tag scanning, default artwork tiles, lyrics, playlists, queue, local playback history, favorites, shuffle/repeat, and the Dialtone logo/font where the chosen framework permits.
-
-Build the Windows executable from the repository root on Windows 10/11 with the .NET 8 SDK, Windows desktop runtime, and an audio-capable session:
-
-```powershell
-dotnet publish Windows/Dialtone/Dialtone.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -o Windows/artifacts/Dialtone-win-x64
-if (-not (Test-Path Windows/artifacts/Dialtone-win-x64/Dialtone.exe)) { throw 'Dialtone.exe was not produced' }
-```
-
-The expected artifact is `Windows/artifacts/Dialtone-win-x64/Dialtone.exe`. The publish command and `.exe` runtime/manual checks require Windows and are not verified on the current macOS host. The WPF borderless overlay replaces the macOS `NSPanel`, the tray replaces the menu bar, Win32 `RegisterHotKey` replaces Carbon shortcuts, NAudio/TagLibSharp replace AVFoundation metadata/playback, and Discord uses Windows named pipes instead of the macOS Unix socket. Windows media keys are supported, but a Windows Now Playing/Control Center equivalent is out of scope. Windows decoder support differs from AVFoundation; the scanner reports skipped files instead of claiming unsupported formats. Backdrop/transparency behavior can also differ by Windows compositor.
-
-Core validation is cross-platform and should be run when a .NET 8 SDK is available:
+Run from the repository root with full Xcode installed (`xcode-select` pointing at `/Applications/Xcode.app/Contents/Developer`, not CommandLineTools):
 
 ```sh
-dotnet build Windows/Dialtone.Core/Dialtone.Core.csproj -c Release
-dotnet test Windows/Dialtone.Tests/Dialtone.Tests.csproj -c Release --filter 'Category!=WindowsOnly'
+xcodebuild -project NativeRadio.xcodeproj -scheme NativeRadio -configuration Debug -sdk macosx CODE_SIGNING_ALLOWED=NO -derivedDataPath .build/DerivedData build-for-testing
+xcodebuild -project NativeRadio.xcodeproj -scheme NativeRadio -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO -derivedDataPath .build/DerivedData test
 ```
 
-This macOS host has no `dotnet`, so those commands and the Windows publish check are unavailable here. Windows tray, hotkey, WPF, audio, folder-picker, media-key, network, Discord, and visual checks are not claimed as passed. On Windows, run `dotnet test Windows/Dialtone.sln -c Release` for the complete suite. The macOS build-for-testing path is:
-
-```sh
-xcodebuild -project /Users/divnoor2006/Documents/practice/music frontend/.agents/worktrees/native-radio-app/NativeRadio/NativeRadio.xcodeproj -scheme NativeRadio -configuration Debug -sdk macosx CODE_SIGNING_ALLOWED=NO -derivedDataPath /tmp/DialtoneNativeRadioDerivedData build-for-testing
-xcodebuild -project /Users/divnoor2006/Documents/practice/music frontend/.agents/worktrees/native-radio-app/NativeRadio/NativeRadio.xcodeproj -scheme NativeRadio -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO -derivedDataPath /tmp/DialtoneNativeRadioDerivedData test
-```
-
-Run the XCTest command in a normal interactive WindowServer/IOPM session. The known restricted-environment XCTest sleep-assertion failure (`IOPMAssertionCreateWithName returned -536870199`) is an environment limitation, not a pass. Retain the existing source-boundary check and `git diff --check`. Generate the Windows logo without changing macOS assets with `python3 Tools/make_windows_icon.py --source NativeRadio/Assets.xcassets/AppIcon.appiconset/icon_512x512@2x.png --output Windows/Dialtone/Assets/dialtone.ico`.
+Run the XCTest command in a normal interactive WindowServer/IOPM session. The known restricted-environment XCTest sleep-assertion failure (`IOPMAssertionCreateWithName returned -536870199`) is an environment limitation, not a pass. Retain the source-boundary check and `git diff --check` before release.
